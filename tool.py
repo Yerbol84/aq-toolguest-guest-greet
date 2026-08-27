@@ -25,8 +25,15 @@ def main() -> None:
     style = data.get("style", "friendly")
     if style not in TEMPLATES:
         style = "friendly"
+    greeting = TEMPLATES[style].format(name=name)
     result = {
-        "greeting": TEMPLATES[style].format(name=name),
+        # User-facing summary: engine consumer-delivery extracts the
+        # `result` string field from a tool output map and hands it to
+        # the product user (other structured fields stay in run vars).
+        "result": "{g} (SHOUT: {s}; {n} letters, {w} word(s), style={st})".format(
+            g=greeting, s=name.upper(), n=len(name), w=len(name.split()), st=style
+        ),
+        "greeting": greeting,
         "shout": name.upper(),
         "name_length": len(name),
         "word_count": len(name.split()),
