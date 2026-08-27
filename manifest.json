@@ -1,0 +1,25 @@
+{
+  "name": "guest_greet",
+  "version": "1.0.0",
+  "description": "ToolGuest experiment tool: greets a guest with style-dependent wording and name analytics (real logic, not an echo)",
+  "entrypoint": "tool.py",
+  "runtime": "python3",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "name": {"type": "string", "description": "Guest name to greet"},
+      "style": {"type": "string", "enum": ["friendly", "formal"], "description": "Greeting style"}
+    },
+    "required": ["name"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "greeting": {"type": "string"},
+      "shout": {"type": "string"},
+      "name_length": {"type": "integer"},
+      "style_used": {"type": "string"},
+      "word_count": {"type": "integer"}
+    }
+  }
+}
